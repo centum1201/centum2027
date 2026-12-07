@@ -380,7 +380,26 @@
       ['천지윤','https://chunji1004.github.io/ChunJiYun/'],
       ['양윤정','https://game159676-afk.github.io/yunjeong/']
     ]},
-    {title:'14회차', period:'', people:[
+    {title:'14회차 광고영상프로젝트B', period:'', people:[
+      ['곽종','https://boytea-design.github.io/boytea-btd-portfolio/index.html'],
+      ['구미란','https://g-mir.github.io/portfolio-web/'],
+      ['서진아','https://wwiiss265-web.github.io/jinah/'],
+      ['이정우','https://woo080709-sys.github.io/MyPortfolio/'],
+      ['이진영','https://nerya.dothome.co.kr/'],
+      ['이채현','https://sksy1126-dotcom.github.io/CH_LEE/'],
+      ['최다인','https://dainch23.dothome.co.kr/'],
+      ['황수정','https://soowoo1214-png.github.io/Portfolio/']
+    ]},
+    {title:'15회차 광고영상프로젝트A', period:'', people:[
+      ['정희정','https://rms-creat.github.io/heejeong__portfolio/'],
+      ['이주은','https://jueunlee729.github.io/jueunlee8745/'],
+      ['이미영','https://honeypop0613.github.io/leemiyoung/'],
+      ['황인오','https://inoy-sys.github.io/INO-Portfolio/#firstPage'],
+      ['곽슬기','https://rhf40429.github.io/seulgikwak0405/'],
+      ['아덴블랑제리 반응형페이지','https://aden-boulangerie.github.io/','프로젝트'],
+      ['바다축제 반응형페이지','https://jueunlee729.github.io/busan_sea_festival_web/','프로젝트']
+    ]},
+    {title:'16회차 디지털헬스케어', period:'', people:[
       ['윤가현','https://yungahyeon0-jpg.github.io/gaheyon_potofolio/'],
       ['이영민','https://wilhelmraum.github.io/portfolio_lym/'],
       ['유재민','https://minzlog777.github.io/MINZ_Portfolio_001/'],
@@ -389,17 +408,6 @@
       ['양윤정','https://ssamanko-cloud.github.io/EONGTEORI-STUDIO-YJ/index.html'],
       ['최대현','https://songam-choi.github.io/Song_am/index.html'],
       ['김혜진','https://jjieniee.github.io/khj_20261110/']
-    ]},
-    {title:'광고영상 프로젝트', period:'', people:[
-      ['정희정','https://rms-creat.github.io/heejeong__portfolio/'],
-      ['이주은','https://jueunlee729.github.io/jueunlee8745/'],
-      ['이미영','https://honeypop0613.github.io/leemiyoung/'],
-      ['황인오','https://inoy-sys.github.io/INO-Portfolio/#firstPage'],
-      ['곽슬기','https://rhf40429.github.io/seulgikwak0405/']
-    ]},
-    {title:'프로젝트', period:'', project:true, people:[
-      ['아덴블랑제리 반응형페이지','https://aden-boulangerie.github.io/'],
-      ['바다축제 반응형페이지','https://jueunlee729.github.io/busan_sea_festival_web/']
     ]}
   ];
 
@@ -421,12 +429,15 @@
   var jumpEl = document.getElementById('jumpnav');
   var noResults = document.getElementById('noResults');
 
+  function countPeople(g){
+    return new Set(g.people.filter(function(p){return p[2]!=='프로젝트';}).map(function(p){return p[0];})).size;
+  }
   var totalPeople = 0, totalLinked = 0;
 
   GROUPS.forEach(function(g, gi){
     g.id = 'g-' + gi + '-' + slug(g.title);
     if(g.project) return;
-    totalPeople += g.people.length;
+    totalPeople += countPeople(g);
     g.people.forEach(function(p){ if(p[1]) totalLinked++; });
   });
 
@@ -460,7 +471,7 @@
   groupsEl.innerHTML = GROUPS.map(function(g){
     return '<div class="group" id="'+g.id+'">'+
       '<div class="group-head"><h2>'+g.title+(g.period?'<span class="period">'+g.period+'</span>':'')+'</h2>'+
-      '<span class="count mono">'+g.people.length+(g.project?'개':'명')+'</span></div>'+
+      '<span class="count mono">'+(g.project?g.people.length:countPeople(g))+(g.project?'개':'명')+'</span></div>'+
       '<div class="people-grid">'+g.people.map(personRow).join('')+'</div>'+
     '</div>';
   }).join('');
